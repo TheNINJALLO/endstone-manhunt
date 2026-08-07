@@ -20,8 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="#overview">Overview</a> &bull;
-  <a href="#compatibility">Compatibility</a> &bull;
+  <a href="#what-it-does">What it does</a> &bull;
+  <a href="#how-to-use">How to use</a> &bull;
+  <a href="#commands-and-permissions">Commands</a> &bull;
   <a href="#install">Install</a> &bull;
   <a href="https://github.com/TheNINJALLO/endstone-manhunt/releases">Releases</a>
 </p>
@@ -30,11 +31,23 @@
 
 A simple Manhunt mini-game plugin for Endstone servers. This release is aligned with Endstone 0.11.8 and Minecraft Bedrock Dedicated Server 1.26.40, and is distributed as a Python wheel for direct installation in an Endstone server.
 
-## Capabilities
+## What it does
 
-- Runner and hunter game-state management
-- Live tracking for Manhunt sessions
-- Clean start, stop, and restoration lifecycle
+- Runs a one-runner-versus-hunters Manhunt session for all online players.
+- Gives hunters tracking compasses and updates the runner's tracked location every second.
+- Handles death, respawn, start, stop, and cleanup for the match lifecycle.
+
+## How to use
+
+1. Choose an online runner with `/manhunt setrunner <player>`.
+2. Run `/manhunt start`; every other online player becomes a hunter and receives a compass.
+3. Run `/manhunt stop` when the round ends so tracking tasks and match state are cleaned up.
+
+## Commands and permissions
+
+| Command / usage | What it does | Access |
+|---|---|---|
+| `/manhunt setrunner <player_name: str>`<br>`/manhunt start`<br>`/manhunt stop` | Manhunt game management | `manhunt.admin` |
 
 ## Compatibility
 
